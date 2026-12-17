@@ -6,6 +6,36 @@ https://hub.docker.com/r/halx4/anp
 `docker build --progress=plain --no-cache -t anp:latest .`
 
 # releases
+
+## sls3-v6
+#14 [ 5/11] RUN node --version
+#14 0.599 v24.24.0
+#14 DONE 0.6s
+
+#15 [ 6/11] RUN python --version
+#15 0.593 Python 3.13.5
+#15 DONE 0.7s
+
+#16 [ 7/11] RUN pip --version
+#16 0.684 pip 25.1.1 from /usr/lib/python3/dist-packages/pip (python 3.13)
+#16 DONE 0.8s
+
+#17 [ 8/11] RUN aws --version
+#17 1.079 aws-cli/2.44.2 Python/3.14.10 Linux/5.4.0-150-generic exe/x86_64.debian.13
+#17 DONE 1.2s
+
+#18 [ 9/11] RUN sls --version
+#18 0.787 osls version: 3.82.1
+#18 DONE 0.8s
+
+#19 [10/11] RUN yarn --version
+#19 0.860 1.22.22
+#19 DONE 0.9s
+
+#20 [11/11] RUN pnpm --version
+#20 0.679 12.29.0
+#20 DONE 0.7s
+
 ## v5
 
 ```
