@@ -30,11 +30,10 @@ RUN npm install -g --no-fund --no-audit \
       "osls@${SLS_VERSION}" \
  && npm cache clean --force
 
-RUN node --version \
- && npm --version \
- && python --version \
- && pip --version \
- && aws --version \
- && sls --version \
- && yarn --version \
- && pnpm --version
+RUN node --version
+RUN python --version
+RUN pip --version
+RUN aws --version
+RUN sls --version
+RUN yarn --version
+RUN pnpm --version
