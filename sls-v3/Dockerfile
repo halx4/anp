@@ -3,6 +3,7 @@
 # Debian 13 "trixie" ships Python 3.13. The node:24 image bundles yarn 1.22.22.
 FROM node:24.24.0-trixie
 
+ARG NPM_VERSION=12.2.3
 ARG AWSCLI_VERSION=2.44.2
 ARG SLS_VERSION=3.82.1
 ARG PNPM_VERSION=12.29.0
@@ -24,6 +25,10 @@ RUN curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-$(uname -m)-${AWSC
  && /tmp/aws/install \
  && rm -rf /tmp/awscliv2.zip /tmp/aws
 
+# npm (the Node image bundles npm 11; pinned here to 12)
+RUN npm install -g --no-fund --no-audit "npm@${NPM_VERSION}" \
+ && npm cache clean --force
+
 # pnpm, osls (sls)
 RUN npm install -g --no-fund --no-audit \
       "pnpm@${PNPM_VERSION}" \
@@ -31,6 +36,7 @@ RUN npm install -g --no-fund --no-audit \
  && npm cache clean --force
 
 RUN node --version
+RUN npm --version
 RUN python --version
 RUN pip --version
 RUN aws --version
